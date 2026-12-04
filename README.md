@@ -297,4 +297,4 @@ Details and the reasoning for each choice: `docs/methods.md`, `docs/cross_year_p
 * **License:** no license has been chosen for this code.
 
 ## AI Assistance
-Portions of the code and documentation were generated or revised using ChatGPT and Claude.
+Portions of the code and documentation were generated or revised using Claude.
