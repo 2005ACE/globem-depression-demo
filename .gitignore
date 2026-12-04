@@ -1,3 +1,38 @@
+# ---- Participant data: PhysioNet Credentialed Health Data License. NEVER commit. ----
+data/
+*.csv
+*.parquet
+*.pkl
+*.joblib
+*.npy
+*.npz
+*.h5
+*.db
+*.sqlite
+*.zip
+# outputs/ = original run (examples with participant IDs, splits, fitted models): local only,
+# EXCEPT the one permitted, hash-checked primary frozen model used by the demo.
+outputs/*
+!outputs/frozen/
+outputs/frozen/*
+!outputs/frozen/y_dep_subscale__logistic_regression.joblib
+# reproduction/ = ./reproduce.sh output; development/ = config.develop.yaml output
+reproduction/
+development/
+# allow-list: aggregate, non-participant-level report tables only
+!reports/tables/*.csv
+!reports/runs/*/tables/*.csv
+!reports/runs/*/*.csv
+!reports/runs/*/*/tables/*.csv
+
+# ---- Python / tooling ----
+.venv/
+venv/
 __pycache__/
 *.pyc
-.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.streamlit/secrets.toml
+.env
+*.log

@@ -1,0 +1,6 @@
+step,rows,participants
+dep_weekly.csv rows,1460,137
+keep weekly PHQ-4 rows (drop end-term BDI-II rows),1322,137
+drop rows with missing depression-subscale label,1318,137
+has any feature data in window,1218,136
+coverage rule: >= 50% of days for Fitbit AND phone,877,133

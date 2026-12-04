@@ -1,0 +1,9 @@
+check,result,year
+cutoff = survey date - 1 day for every example,True,INS-W_2
+"(participant, survey date) pairs unique",True,INS-W_2
+"provided steps 14dhist at cutoff == mean of daily steps over [survey-14, survey-1] (share of rows)",1.0,INS-W_2
+rebuilt examples identical to saved examples (features and label),True,INS-W_2
+cutoff = survey date - 1 day for every example,True,INS-W_3
+"(participant, survey date) pairs unique",True,INS-W_3
+"provided steps 14dhist at cutoff == mean of daily steps over [survey-14, survey-1] (share of rows)",1.0,INS-W_3
+rebuilt examples identical to saved examples (features and label),True,INS-W_3

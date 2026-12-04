@@ -1,0 +1,4 @@
+modality,feature,match_whole_period_per_participant,match_past_only_expanding
+steps,fitbit_steps_summary_rapids_maxsumsteps,0.9999,0.022
+screen,phone_screen_rapids_sumdurationunlock,0.9996,0.0171
+sleep,fitbit_sleep_summary_rapids_sumdurationasleepmain,0.9985,0.0261

@@ -1,0 +1,4 @@
+model,best_params,n_configs,fit_seconds,cv_balanced_accuracy_mean,cv_balanced_accuracy_std,cv_roc_auc_mean,cv_roc_auc_std,cv_average_precision_mean,cv_average_precision_std,cv_f1_mean,cv_f1_std,cv_precision_mean,cv_precision_std,cv_recall_mean,cv_recall_std
+dummy,{'strategy': 'prior'},1,2.2,0.5,0.0,0.5,0.0,0.1775,0.0303,0.0,0.0,0.0,0.0,0.0,0.0
+logistic_regression,"{'C': 1, 'class_weight': 'balanced'}",8,0.3,0.5531,0.0325,0.5501,0.0519,0.2464,0.062,0.2993,0.0619,0.2212,0.0597,0.4861,0.0551
+random_forest,"{'class_weight': 'balanced', 'max_depth': 5, 'min_samples_leaf': 10}",18,10.9,0.5202,0.0111,0.54,0.04,0.2073,0.0354,0.1942,0.0128,0.2311,0.0684,0.1856,0.0349

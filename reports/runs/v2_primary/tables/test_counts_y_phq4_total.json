@@ -1,0 +1,16 @@
+{
+  "target": "y_phq4_total",
+  "feature_set": "v2_primary",
+  "n_features": 21,
+  "status": "PRIMARY feature set (model selection by CV on training participants). Its test-set results are EXPLORATORY because the same test participants had already been inspected in v1.",
+  "test_examples": 343,
+  "test_participants": 43,
+  "test_positives": 190,
+  "test_prevalence": 0.5539,
+  "train_examples": 1345,
+  "train_participants": 168,
+  "train_prevalence": 0.5041,
+  "threshold": 0.5,
+  "n_bootstrap": 1000,
+  "selected_model": "logistic_regression"
+}

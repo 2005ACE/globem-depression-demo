@@ -1,0 +1,17 @@
+{
+  "target": "y_phq4_total",
+  "feature_set": "v2_primary",
+  "n_features": 21,
+  "status": "PRIMARY feature set (model selection by CV on training participants). Its test-set results are EXPLORATORY because the same test participants had already been inspected in v1.",
+  "selected_model": "logistic_regression",
+  "rule": "highest mean participant-grouped CV balanced accuracy (dummy excluded)",
+  "best_params": {
+    "C": 10,
+    "class_weight": "balanced"
+  },
+  "cv_balanced_accuracy_mean": 0.5825,
+  "threshold": 0.5,
+  "n_train_examples": 1345,
+  "n_train_participants": 168,
+  "train_prevalence": 0.5041
+}

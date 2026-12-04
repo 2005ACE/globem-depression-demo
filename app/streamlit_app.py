@@ -1,9 +1,9 @@
-"""Local, educational Streamlit demo of the FROZEN primary model (Years 2-3 -> Year 4).
+"""Educational Streamlit demo of the FROZEN primary model (Years 2-3 -> Year 4).
 
     .venv/bin/streamlit run app/streamlit_app.py
 
-Uses synthetic inputs only and saved aggregate results only. Never opens participant data.
-Binds to localhost (see .streamlit/config.toml); not meant to be deployed.
+Uses synthetic inputs and saved aggregate results only; never opens participant data. Runs
+locally or on Streamlit Community Cloud (hosted copy: https://globem-depression-demo.streamlit.app).
 """
 from __future__ import annotations
 
@@ -167,17 +167,21 @@ with tab1:
 
     st.divider()
     st.subheader("The model's output")
-    if not core.coverage_ok(X1):
-        st.error("This edited window **fails the coverage rule**, so the real pipeline would have dropped this "
-                 "survey before prediction. The score below is shown only to illustrate the arithmetic.", icon="🚫")
+    eligible = core.coverage_ok(X1)
+    if not eligible:
+        st.error("**Not eligible:** this edited window **fails the coverage rule**, so the real pipeline would have "
+                 "dropped this survey and never scored it. The edited score below is **illustrative only** "
+                 "(it shows the model's arithmetic) and has no predicted category.", icon="🚫")
     m1, m2, m3, m4 = st.columns(4)
     m1.metric("Original score", f"{p0:.3f}", help="Starting synthetic example")
-    m2.metric("Edited score", f"{p1:.3f}", delta=f"{p1 - p0:+.3f}", delta_color="off")
+    m2.metric("Edited score" if eligible else "Edited score (illustrative only)", f"{p1:.3f}",
+              delta=f"{p1 - p0:+.3f}", delta_color="off")
     m3.metric("Decision threshold", f"{THR:.1f}", help="Fixed when the pipeline was frozen; score ≥ 0.5 → flagged")
-    m4.metric("Predicted category (edited)", category(p1),
+    m4.metric("Predicted category (edited)", category(p1) if eligible else "Not eligible",
               help="'Flagged: elevated' = the model predicts an elevated depression-subscale answer on the "
                    "weekly survey (GLOBEM's dep_weekly_subscale). It is a survey-response category, not a diagnosis.")
-    st.caption(f"Original example: **{category(p0)}** · Edited example: **{category(p1)}**")
+    st.caption(f"Original example: **{category(p0)}** · Edited example: "
+               f"**{category(p1) if eligible else 'not eligible (fails the coverage rule)'}**")
 
     sc = pd.DataFrame({"example": ["Original", "Edited"], "score": [p0, p1]})
     bars = alt.Chart(sc).mark_bar(cornerRadiusEnd=4, size=30).encode(
@@ -217,21 +221,25 @@ with tab1:
     t1, _ = core.explain(PIPE, X1)
     base_name = lambda n: n.replace("missing__", "")
     d = (t1["contribution (coef x z)"] - t0["contribution (coef x z)"]).groupby(t1["model column"].map(base_name)).sum()
-    d = d[d.abs() > 1e-6].sort_values(key=abs, ascending=False).head(10)
+    d = d[d.abs() > 1e-6].sort_values(key=abs, ascending=False)
+    TOP = 10
+    if len(d) > TOP:  # keep the chart readable; the rest is shown as one combined bar
+        d = pd.concat([d.head(TOP), pd.Series({f"all other inputs ({len(d) - TOP}, combined)": d.iloc[TOP:].sum()})])
     if d.empty:
         st.caption("No change yet — edit the history or press a quick experiment above.")
     else:
-        dd = d.rename("change").reset_index().rename(columns={"model column": "input"})
+        dd = d.rename("change").rename_axis("input").reset_index()
         dd["direction"] = np.where(dd.change > 0, "toward flagged", "away from flagged")
         ch = alt.Chart(dd).mark_bar(cornerRadiusEnd=4).encode(
             x=alt.X("change:Q", title="Change in log-odds contribution (edited − original)"),
-            y=alt.Y("input:N", sort=dd.input.tolist(), title=None),
+            y=alt.Y("input:N", sort=dd.input.tolist(), title=None, axis=alt.Axis(labelLimit=320)),
             color=alt.Color("direction:N", scale=alt.Scale(domain=["toward flagged", "away from flagged"],
                                                            range=[ORANGE, BLUE]), legend=alt.Legend(orient="top", title=None)),
             tooltip=["input", alt.Tooltip("change:Q", format="+.4f"), "direction"])
         st.altair_chart(ch.properties(height=42 * len(dd) + 120), width="stretch")
         st.caption("Each bar = coefficient × (scaled edited value − scaled original value), including the input's "
-                   "missing-value indicator. Bars add up to the change in log-odds. This describes the model, not the person.")
+                   "missing-value indicator. Up to 10 inputs are shown individually; any others are combined into one bar, so "
+                   "all bars together add up to the change in log-odds. This describes the model, not the person.")
 
 # =============================================================================================
 # TAB 2
@@ -343,7 +351,7 @@ with tab2:
         st.dataframe(HASHES, width="stretch", hide_index=True)
         st.caption("Computed when the app starts; the app refuses to load a model whose hash differs from "
                    "`reports/runs/cross_year/frozen_pipeline.json`. The app never writes to these files. "
-                   "A hosted copy contains only the primary model file; the others show as not included.")
+                   "This repository contains only the primary model file; the other three frozen models show as not included.")
 
 # =============================================================================================
 # TAB 3

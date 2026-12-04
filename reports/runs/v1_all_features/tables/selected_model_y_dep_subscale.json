@@ -1,0 +1,17 @@
+{
+  "target": "y_dep_subscale",
+  "feature_set": "v1_all_features",
+  "n_features": 23,
+  "status": "EXPLORATORY - first analysis; its test results were inspected before the screen-summary timing issue was found. Kept for transparency, superseded by v2.",
+  "selected_model": "logistic_regression",
+  "rule": "highest mean participant-grouped CV balanced accuracy (dummy excluded)",
+  "best_params": {
+    "C": 1,
+    "class_weight": "balanced"
+  },
+  "cv_balanced_accuracy_mean": 0.5531,
+  "threshold": 0.5,
+  "n_train_examples": 1345,
+  "n_train_participants": 168,
+  "train_prevalence": 0.177
+}

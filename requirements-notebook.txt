@@ -1,0 +1,6 @@
+# Optional: only needed to rebuild/run notebooks/results_overview.ipynb (reads reports/ only).
+#   .venv/bin/pip install -r requirements-notebook.txt
+-r requirements.txt
+jupyter==1.1.1
+nbformat==5.10.4
+nbconvert==7.16.4

@@ -1,0 +1,9 @@
+modality,n_feature_cols,share_cols_in_rapids,rows_matched,rows_modality,share_checked_cols_identical
+bluetooth,891,1.0,21146.0,21146.0,1.0
+call,783,1.0,21146.0,21146.0,1.0
+location,1107,1.0,21146.0,21146.0,1.0
+screen,1134,1.0,21146.0,21146.0,1.0
+sleep,918,1.0,21146.0,21146.0,1.0
+steps,594,1.0,21146.0,21146.0,1.0
+wifi,81,1.0,21146.0,21146.0,1.0
+rapids_only (not in any modality file),0,,,,

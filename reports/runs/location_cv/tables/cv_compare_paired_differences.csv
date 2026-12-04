@@ -1,0 +1,17 @@
+comparison,model,metric,mean_diff,min_diff,max_diff,folds_improved,n_folds
+B_sleep_activity_location - A_sleep_activity,logistic_regression,balanced_accuracy,-0.0003,-0.0306,0.029,2,5
+B_sleep_activity_location - A_sleep_activity,logistic_regression,average_precision,-0.0139,-0.0322,-0.0034,0,5
+B_sleep_activity_location - A_sleep_activity,logistic_regression,precision,-0.0032,-0.0283,0.0165,2,5
+B_sleep_activity_location - A_sleep_activity,logistic_regression,recall,-0.0112,-0.08,0.0286,2,5
+B_sleep_activity_location - A_sleep_activity,random_forest,balanced_accuracy,0.0011,-0.0159,0.0121,4,5
+B_sleep_activity_location - A_sleep_activity,random_forest,average_precision,-0.0328,-0.0619,0.005,1,5
+B_sleep_activity_location - A_sleep_activity,random_forest,precision,0.1634,0.0909,0.2,5,5
+B_sleep_activity_location - A_sleep_activity,random_forest,recall,0.0764,0.0175,0.1143,5,5
+D_v2_primary_location - C_v2_primary,logistic_regression,balanced_accuracy,-0.008,-0.0412,0.0285,2,5
+D_v2_primary_location - C_v2_primary,logistic_regression,average_precision,0.0011,-0.0106,0.0127,3,5
+D_v2_primary_location - C_v2_primary,logistic_regression,precision,-0.0023,-0.024,0.0317,2,5
+D_v2_primary_location - C_v2_primary,logistic_regression,recall,-0.0367,-0.0784,0.0222,1,5
+D_v2_primary_location - C_v2_primary,random_forest,balanced_accuracy,-0.0163,-0.0389,0.0038,1,5
+D_v2_primary_location - C_v2_primary,random_forest,average_precision,-0.0101,-0.0274,0.0125,2,5
+D_v2_primary_location - C_v2_primary,random_forest,precision,-0.0703,-0.1463,0.0022,1,5
+D_v2_primary_location - C_v2_primary,random_forest,recall,-0.0277,-0.0877,0.0286,1,5

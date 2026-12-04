@@ -1,0 +1,58 @@
+{
+  "rule": "replace A only if, in BOTH years, mean outer-fold BA gain >= 0.02, BA higher in >= 4/5 folds, and mean AP not lower; if several pass, take the simplest (order ['A', 'B', 'C', 'D']); otherwise keep A",
+  "candidates": {
+    "B": {
+      "by_year": {
+        "INS-W_2": {
+          "mean_ba_gain": 0.001,
+          "folds_improved": 3,
+          "mean_ap_diff": 0.0147,
+          "passes": false
+        },
+        "INS-W_3": {
+          "mean_ba_gain": 0.004,
+          "folds_improved": 2,
+          "mean_ap_diff": 0.0058,
+          "passes": false
+        }
+      },
+      "passes": false
+    },
+    "C": {
+      "by_year": {
+        "INS-W_2": {
+          "mean_ba_gain": -0.028,
+          "folds_improved": 2,
+          "mean_ap_diff": -0.0383,
+          "passes": false
+        },
+        "INS-W_3": {
+          "mean_ba_gain": -0.0192,
+          "folds_improved": 1,
+          "mean_ap_diff": -0.0486,
+          "passes": false
+        }
+      },
+      "passes": false
+    },
+    "D": {
+      "by_year": {
+        "INS-W_2": {
+          "mean_ba_gain": -0.0355,
+          "folds_improved": 1,
+          "mean_ap_diff": -0.0386,
+          "passes": false
+        },
+        "INS-W_3": {
+          "mean_ba_gain": 0.0013,
+          "folds_improved": 2,
+          "mean_ap_diff": -0.0308,
+          "passes": false
+        }
+      },
+      "passes": false
+    }
+  },
+  "selected": "A",
+  "note": "Development recommendation only. These are development scores, not test results. No model is refrozen and Year 4 is not re-evaluated in this round."
+}

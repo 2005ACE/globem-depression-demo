@@ -101,7 +101,7 @@ def verify_hashes() -> pd.DataFrame:
     rows = []
     for key, m in rec["models"].items():
         path = FROZEN_DIR / f"{key}.joblib"
-        actual = sha256(path) if path.exists() else "not included in this copy"
+        actual = sha256(path) if path.exists() else "not included in this repository"
         rows.append({"model file": path.name, "recorded sha256": m["sha256"], "current sha256": actual,
                      "unchanged": (actual == m["sha256"]) if path.exists() else None})
     return pd.DataFrame(rows)
@@ -111,8 +111,9 @@ def load_frozen(key: str = MODEL_KEY):
     rec = frozen_record()
     path = FROZEN_DIR / f"{key}.joblib"
     if not path.exists():
-        raise FileNotFoundError(f"{path} not found. The frozen models are local-only (git-ignored); "
-                                "run the original pipeline first (README).")
+        raise FileNotFoundError(f"{path} not found. This repository ships only the primary frozen model "
+                                f"({MODEL_KEY}.joblib); restore it from Git (git checkout -- outputs/frozen) "
+                                "or see README, Troubleshooting.")
     if sha256(path) != rec["models"][key]["sha256"]:
         raise RuntimeError(f"{path.name}: SHA-256 differs from frozen_pipeline.json; refusing to load.")
     pipe = joblib.load(path)

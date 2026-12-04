@@ -1,0 +1,63 @@
+year,feature,group,auc,abs_auc_minus_half,observed_share
+INS-W_2,sleep_asleep_min_per_night,baseline,0.449,0.051,0.761
+INS-W_2,sleep_inbed_min_per_night,baseline,0.455,0.045,0.761
+INS-W_2,sleep_efficiency,baseline,0.472,0.028,0.761
+INS-W_2,sleep_latency_min,baseline,0.491,0.009,0.761
+INS-W_2,sleep_awake_min_per_night,baseline,0.519,0.019,0.761
+INS-W_2,steps_daily_mean,baseline,0.484,0.016,0.77
+INS-W_2,steps_daily_std,baseline,0.494,0.006,0.77
+INS-W_2,sedentary_bout_mean_min,baseline,0.503,0.003,0.77
+INS-W_2,sedentary_bout_max_min,baseline,0.549,0.049,0.77
+INS-W_2,active_bout_mean_min,baseline,0.495,0.005,0.77
+INS-W_2,sleep_asleep_min_daily_std,baseline,0.553,0.053,0.968
+INS-W_2,sleep_asleep_min_trend,baseline,0.517,0.017,0.968
+INS-W_2,steps_trend,baseline,0.474,0.026,0.996
+INS-W_2,screen_min_daily_mean,baseline,0.563,0.063,1.0
+INS-W_2,screen_min_daily_std,baseline,0.549,0.049,1.0
+INS-W_2,screen_min_trend,baseline,0.514,0.014,1.0
+INS-W_2,unlocks_daily_mean,baseline,0.583,0.083,1.0
+INS-W_2,screen_night_min_daily_mean,baseline,0.576,0.076,0.994
+INS-W_2,coverage_sleep,baseline,0.478,0.022,1.0
+INS-W_2,coverage_steps,baseline,0.487,0.013,1.0
+INS-W_2,coverage_screen,baseline,0.501,0.001,1.0
+INS-W_2,sleep_asleep_min_recent_minus_prior,kept new,0.515,0.015,0.81
+INS-W_2,steps_recent_minus_prior,kept new,0.497,0.003,0.851
+INS-W_2,screen_min_recent_minus_prior,screened out,0.516,0.016,0.987
+INS-W_2,sleep_asleep_min_mean_abs_change,screened out,0.562,0.062,0.953
+INS-W_2,steps_mean_abs_change,screened out,0.502,0.002,0.996
+INS-W_2,fitbit_longest_gap_days,screened out,0.512,0.012,1.0
+INS-W_2,phone_longest_gap_days,screened out,0.499,0.001,1.0
+INS-W_2,unlocks_daily_std,kept new,0.579,0.079,1.0
+INS-W_2,fitbit_coverage_recent_minus_prior,kept new,0.464,0.036,1.0
+INS-W_2,phone_coverage_recent_minus_prior,kept new,0.494,0.006,1.0
+INS-W_3,sleep_asleep_min_per_night,baseline,0.468,0.032,0.892
+INS-W_3,sleep_inbed_min_per_night,baseline,0.478,0.022,0.892
+INS-W_3,sleep_efficiency,baseline,0.424,0.076,0.892
+INS-W_3,sleep_latency_min,baseline,0.504,0.004,0.892
+INS-W_3,sleep_awake_min_per_night,baseline,0.561,0.061,0.892
+INS-W_3,steps_daily_mean,baseline,0.544,0.044,0.936
+INS-W_3,steps_daily_std,baseline,0.524,0.024,0.936
+INS-W_3,sedentary_bout_mean_min,baseline,0.491,0.009,0.936
+INS-W_3,sedentary_bout_max_min,baseline,0.557,0.057,0.936
+INS-W_3,active_bout_mean_min,baseline,0.563,0.063,0.936
+INS-W_3,sleep_asleep_min_daily_std,baseline,0.617,0.117,0.982
+INS-W_3,sleep_asleep_min_trend,baseline,0.568,0.068,0.982
+INS-W_3,steps_trend,baseline,0.491,0.009,1.0
+INS-W_3,screen_min_daily_mean,baseline,0.455,0.045,1.0
+INS-W_3,screen_min_daily_std,baseline,0.511,0.011,1.0
+INS-W_3,screen_min_trend,baseline,0.478,0.022,1.0
+INS-W_3,unlocks_daily_mean,baseline,0.436,0.064,1.0
+INS-W_3,screen_night_min_daily_mean,baseline,0.516,0.016,0.99
+INS-W_3,coverage_sleep,baseline,0.457,0.043,1.0
+INS-W_3,coverage_steps,baseline,0.474,0.026,1.0
+INS-W_3,coverage_screen,baseline,0.486,0.014,1.0
+INS-W_3,sleep_asleep_min_recent_minus_prior,kept new,0.505,0.005,0.913
+INS-W_3,steps_recent_minus_prior,kept new,0.488,0.012,0.953
+INS-W_3,screen_min_recent_minus_prior,screened out,0.483,0.017,0.984
+INS-W_3,sleep_asleep_min_mean_abs_change,screened out,0.613,0.113,0.973
+INS-W_3,steps_mean_abs_change,screened out,0.521,0.021,1.0
+INS-W_3,fitbit_longest_gap_days,screened out,0.526,0.026,1.0
+INS-W_3,phone_longest_gap_days,screened out,0.5,0.0,1.0
+INS-W_3,unlocks_daily_std,kept new,0.494,0.006,1.0
+INS-W_3,fitbit_coverage_recent_minus_prior,kept new,0.489,0.011,1.0
+INS-W_3,phone_coverage_recent_minus_prior,kept new,0.505,0.005,1.0

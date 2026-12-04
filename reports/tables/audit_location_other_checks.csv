@@ -1,0 +1,4 @@
+check,rate
+totaldistance allday == sum of 4 day parts,1.0
+totaldistance_norm == whole-period per-participant scaling,0.9872
+totaldistance_norm == past-only scaling,0.0169

@@ -1,0 +1,71 @@
+{
+  "rule": "highest mean CV balanced accuracy; within 0.01 prefer fewer features, then logistic regression",
+  "best_mean_ba": 0.547,
+  "candidates_within_tie": [
+    {
+      "variant": "C_v2_primary",
+      "model": "logistic_regression",
+      "n_features": 21,
+      "cv_balanced_accuracy_mean": 0.547
+    },
+    {
+      "variant": "D_v2_primary_location",
+      "model": "logistic_regression",
+      "n_features": 25,
+      "cv_balanced_accuracy_mean": 0.539
+    }
+  ],
+  "selected_variant": "C_v2_primary",
+  "selected_model": "logistic_regression",
+  "selected_params": {
+    "C": 0.01,
+    "class_weight": "balanced"
+  },
+  "n_features": 21,
+  "features": [
+    "sleep_asleep_min_per_night",
+    "sleep_inbed_min_per_night",
+    "sleep_efficiency",
+    "sleep_latency_min",
+    "sleep_awake_min_per_night",
+    "steps_daily_mean",
+    "steps_daily_std",
+    "sedentary_bout_mean_min",
+    "sedentary_bout_max_min",
+    "active_bout_mean_min",
+    "sleep_asleep_min_daily_std",
+    "sleep_asleep_min_trend",
+    "steps_trend",
+    "screen_min_daily_mean",
+    "screen_min_daily_std",
+    "screen_min_trend",
+    "unlocks_daily_mean",
+    "screen_night_min_daily_mean",
+    "coverage_sleep",
+    "coverage_steps",
+    "coverage_screen"
+  ],
+  "selected_cv": {
+    "balanced_accuracy": [
+      0.547,
+      0.0311
+    ],
+    "average_precision": [
+      0.2217,
+      0.0677
+    ],
+    "precision": [
+      0.2154,
+      0.0531
+    ],
+    "recall": [
+      0.4772,
+      0.0288
+    ],
+    "roc_auc": [
+      0.5413,
+      0.0536
+    ]
+  },
+  "caveat": "Best of 8 (variant, model) combinations; its CV score is optimistic (selection bias)."
+}

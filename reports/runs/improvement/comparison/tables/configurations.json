@@ -1,0 +1,215 @@
+{
+  "target": "y_dep_subscale",
+  "threshold": 0.5,
+  "dev_years": [
+    "INS-W_2",
+    "INS-W_3"
+  ],
+  "inner_folds": 3,
+  "outer_folds": "fixed development folds (dev_common.py); Year 2 = existing CV folds of the 168 training participants",
+  "new_temporal_features": {
+    "sleep_asleep_min_recent_minus_prior": "Mean nightly minutes asleep, recent week [c-6,c] minus prior week [c-13,c-7] (>=3 days in each)",
+    "steps_recent_minus_prior": "Mean daily steps, recent week minus prior week (>=3 days in each)",
+    "unlocks_daily_std": "Std. dev. of daily unlock counts (>=4 observed days)",
+    "fitbit_coverage_recent_minus_prior": "Share of recent-week days with Fitbit data (sleep or steps) minus share in the prior week",
+    "phone_coverage_recent_minus_prior": "Share of recent-week days with screen data minus share in the prior week"
+  },
+  "hgb_fixed_params": {
+    "learning_rate": 0.05,
+    "l2_regularization": 1.0,
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "selection_rule": {
+    "min_mean_ba_gain": 0.02,
+    "min_folds_improved": 4,
+    "ap_not_lower_on_average": true,
+    "must_hold_in": [
+      "INS-W_2",
+      "INS-W_3"
+    ],
+    "simplicity_order": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "configs": {
+    "A": {
+      "label": "A: logistic regression, baseline features",
+      "model": "logistic_regression",
+      "n_features": 21,
+      "features": [
+        "sleep_asleep_min_per_night",
+        "sleep_inbed_min_per_night",
+        "sleep_efficiency",
+        "sleep_latency_min",
+        "sleep_awake_min_per_night",
+        "steps_daily_mean",
+        "steps_daily_std",
+        "sedentary_bout_mean_min",
+        "sedentary_bout_max_min",
+        "active_bout_mean_min",
+        "sleep_asleep_min_daily_std",
+        "sleep_asleep_min_trend",
+        "steps_trend",
+        "screen_min_daily_mean",
+        "screen_min_daily_std",
+        "screen_min_trend",
+        "unlocks_daily_mean",
+        "screen_night_min_daily_mean",
+        "coverage_sleep",
+        "coverage_steps",
+        "coverage_screen"
+      ],
+      "grid": {
+        "clf__C": [
+          0.01,
+          0.1,
+          1,
+          10
+        ],
+        "clf__class_weight": [
+          null,
+          "balanced"
+        ]
+      }
+    },
+    "B": {
+      "label": "B: logistic regression, + temporal features",
+      "model": "logistic_regression",
+      "n_features": 26,
+      "features": [
+        "sleep_asleep_min_per_night",
+        "sleep_inbed_min_per_night",
+        "sleep_efficiency",
+        "sleep_latency_min",
+        "sleep_awake_min_per_night",
+        "steps_daily_mean",
+        "steps_daily_std",
+        "sedentary_bout_mean_min",
+        "sedentary_bout_max_min",
+        "active_bout_mean_min",
+        "sleep_asleep_min_daily_std",
+        "sleep_asleep_min_trend",
+        "steps_trend",
+        "screen_min_daily_mean",
+        "screen_min_daily_std",
+        "screen_min_trend",
+        "unlocks_daily_mean",
+        "screen_night_min_daily_mean",
+        "coverage_sleep",
+        "coverage_steps",
+        "coverage_screen",
+        "sleep_asleep_min_recent_minus_prior",
+        "steps_recent_minus_prior",
+        "unlocks_daily_std",
+        "fitbit_coverage_recent_minus_prior",
+        "phone_coverage_recent_minus_prior"
+      ],
+      "grid": {
+        "clf__C": [
+          0.01,
+          0.1,
+          1,
+          10
+        ],
+        "clf__class_weight": [
+          null,
+          "balanced"
+        ]
+      }
+    },
+    "C": {
+      "label": "C: gradient boosting, baseline features",
+      "model": "hist_gradient_boosting",
+      "n_features": 21,
+      "features": [
+        "sleep_asleep_min_per_night",
+        "sleep_inbed_min_per_night",
+        "sleep_efficiency",
+        "sleep_latency_min",
+        "sleep_awake_min_per_night",
+        "steps_daily_mean",
+        "steps_daily_std",
+        "sedentary_bout_mean_min",
+        "sedentary_bout_max_min",
+        "active_bout_mean_min",
+        "sleep_asleep_min_daily_std",
+        "sleep_asleep_min_trend",
+        "steps_trend",
+        "screen_min_daily_mean",
+        "screen_min_daily_std",
+        "screen_min_trend",
+        "unlocks_daily_mean",
+        "screen_night_min_daily_mean",
+        "coverage_sleep",
+        "coverage_steps",
+        "coverage_screen"
+      ],
+      "grid": {
+        "clf__max_depth": [
+          2,
+          3
+        ],
+        "clf__max_iter": [
+          100,
+          300
+        ],
+        "clf__min_samples_leaf": [
+          20,
+          50
+        ]
+      }
+    },
+    "D": {
+      "label": "D: gradient boosting, + temporal features",
+      "model": "hist_gradient_boosting",
+      "n_features": 26,
+      "features": [
+        "sleep_asleep_min_per_night",
+        "sleep_inbed_min_per_night",
+        "sleep_efficiency",
+        "sleep_latency_min",
+        "sleep_awake_min_per_night",
+        "steps_daily_mean",
+        "steps_daily_std",
+        "sedentary_bout_mean_min",
+        "sedentary_bout_max_min",
+        "active_bout_mean_min",
+        "sleep_asleep_min_daily_std",
+        "sleep_asleep_min_trend",
+        "steps_trend",
+        "screen_min_daily_mean",
+        "screen_min_daily_std",
+        "screen_min_trend",
+        "unlocks_daily_mean",
+        "screen_night_min_daily_mean",
+        "coverage_sleep",
+        "coverage_steps",
+        "coverage_screen",
+        "sleep_asleep_min_recent_minus_prior",
+        "steps_recent_minus_prior",
+        "unlocks_daily_std",
+        "fitbit_coverage_recent_minus_prior",
+        "phone_coverage_recent_minus_prior"
+      ],
+      "grid": {
+        "clf__max_depth": [
+          2,
+          3
+        ],
+        "clf__max_iter": [
+          100,
+          300
+        ],
+        "clf__min_samples_leaf": [
+          20,
+          50
+        ]
+      }
+    }
+  }
+}

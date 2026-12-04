@@ -1,0 +1,25 @@
+modality,hist_feature,agg,candidate_window,match_rate,n_rows
+steps,fitbit_steps_summary_rapids_avgsumsteps,mean,"[t-13, t]",1.0,12622
+steps,fitbit_steps_summary_rapids_avgsumsteps,mean,"[t-14, t-1]",0.0213,12616
+steps,fitbit_steps_summary_rapids_avgsumsteps,mean,"[t-14, t]",0.0624,12622
+steps,fitbit_steps_summary_rapids_avgsumsteps,mean,"[t-12, t]",0.046,12404
+steps,fitbit_steps_summary_rapids_maxsumsteps,max,"[t-13, t]",1.0,12622
+steps,fitbit_steps_summary_rapids_maxsumsteps,max,"[t-14, t-1]",0.8549,12616
+steps,fitbit_steps_summary_rapids_maxsumsteps,max,"[t-14, t]",0.903,12622
+steps,fitbit_steps_summary_rapids_maxsumsteps,max,"[t-12, t]",0.8966,12404
+screen,phone_screen_rapids_sumdurationunlock,sum,"[t-13, t]",0.8746,16557
+screen,phone_screen_rapids_sumdurationunlock,sum,"[t-14, t-1]",0.0022,16556
+screen,phone_screen_rapids_sumdurationunlock,sum,"[t-14, t]",0.0175,16557
+screen,phone_screen_rapids_sumdurationunlock,sum,"[t-12, t]",0.0069,16338
+screen,phone_screen_rapids_countepisodeunlock,sum,"[t-13, t]",0.127,16557
+screen,phone_screen_rapids_countepisodeunlock,sum,"[t-14, t-1]",0.0103,16556
+screen,phone_screen_rapids_countepisodeunlock,sum,"[t-14, t]",0.0022,16557
+screen,phone_screen_rapids_countepisodeunlock,sum,"[t-12, t]",0.0025,16338
+sleep,fitbit_sleep_summary_rapids_sumdurationasleepmain,sum,"[t-13, t]",1.0,12512
+sleep,fitbit_sleep_summary_rapids_sumdurationasleepmain,sum,"[t-14, t-1]",0.0702,12502
+sleep,fitbit_sleep_summary_rapids_sumdurationasleepmain,sum,"[t-14, t]",0.1372,12512
+sleep,fitbit_sleep_summary_rapids_sumdurationasleepmain,sum,"[t-12, t]",0.1218,12291
+sleep,fitbit_sleep_summary_rapids_countepisodemain,sum,"[t-13, t]",1.0,12512
+sleep,fitbit_sleep_summary_rapids_countepisodemain,sum,"[t-14, t-1]",0.6666,12502
+sleep,fitbit_sleep_summary_rapids_countepisodemain,sum,"[t-14, t]",0.1372,12512
+sleep,fitbit_sleep_summary_rapids_countepisodemain,sum,"[t-12, t]",0.1218,12291

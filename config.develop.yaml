@@ -1,0 +1,42 @@
+# NEW MODEL DEVELOPMENT configuration: any new experiment writes to development/ (git-ignored
+# until you decide to publish aggregate results). Never evaluate new models on Year 4 or on the
+# Year 2 held-out participants; use src/dev_common.py (development folds) instead.
+mode: develop
+
+# Local, credentialed GLOBEM copy: the folder containing INS-W_1 ... INS-W_4.
+# Never copy the raw data into this repository. Can be overridden with $GLOBEM_DATA_ROOT.
+data_root: ~/Downloads/globem-dataset-multi-year-datasets-for-longitudinal-human-behavior-modeling-generalization-1.1
+
+# Participant-level intermediates and fitted models (local only, git-ignored).
+outputs_dir: development/outputs
+# Aggregate-only results that are safe to share (no participant IDs or rows).
+reports_dir: development/reports
+
+# Year used for the within-year baseline (Years 2-3 train / Year 4 evaluate: src/cross_year_eval.py).
+year: INS-W_2
+
+# Feature files read by src/build_dataset.py (<year>/FeatureData/<name>.csv). Location columns
+# are built for every example but used only in the location CV comparison.
+modalities: [sleep, steps, screen, location]
+
+# Provided rolling summaries are taken from this segment at the cutoff date (survey - 1).
+time_segment: 14dhist
+
+random_seed: 42
+test_fraction: 0.20      # share of Year 2 participants held out (one of five grouped folds)
+n_cv_folds: 5
+
+# Example coverage rule: keep a survey only if >= 50% of the 14 window days have Fitbit data
+# (sleep or steps) AND >= 50% have phone screen data.
+min_feature_coverage: 0.5
+
+# Drop a feature when its missingness in the training fold exceeds this fraction.
+max_feature_missing: 0.5
+
+n_jobs: 4
+n_bootstrap: 1000
+
+# Feature set for train/evaluate (FEATURE_SETS in src/build_dataset.py):
+#   v2_primary      - primary: sleep, steps, daily screen; excludes 2 unverified screen summaries
+#   v1_all_features - first (exploratory) analysis, all 23 features
+feature_set: v2_primary

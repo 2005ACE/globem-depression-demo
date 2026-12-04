@@ -1,0 +1,18 @@
+{
+  "target": "y_phq4_total",
+  "feature_set": "v1_all_features",
+  "n_features": 23,
+  "status": "EXPLORATORY - first analysis; its test results were inspected before the screen-summary timing issue was found. Kept for transparency, superseded by v2.",
+  "selected_model": "random_forest",
+  "rule": "highest mean participant-grouped CV balanced accuracy (dummy excluded)",
+  "best_params": {
+    "class_weight": "balanced",
+    "max_depth": 5,
+    "min_samples_leaf": 5
+  },
+  "cv_balanced_accuracy_mean": 0.5871,
+  "threshold": 0.5,
+  "n_train_examples": 1345,
+  "n_train_participants": 168,
+  "train_prevalence": 0.5041
+}

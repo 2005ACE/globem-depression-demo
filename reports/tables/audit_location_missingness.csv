@@ -1,0 +1,6 @@
+feature,allday_missing_share,allday_exact_zero_share_of_nonmissing,n_inf,hist14_missing_share
+totaldistance,0.2228,0.0015,0,0.217
+loglocationvariance,0.2233,0.0,0,0.2172
+movingtostaticratio,0.2228,0.0,0,0.217
+avgspeed,0.2228,0.0015,0,0.217
+varspeed,0.2228,0.0023,0,0.217

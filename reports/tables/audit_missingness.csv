@@ -1,0 +1,7 @@
+modality,segment,n_cols,median_missing_share,min_missing_share,median_exact_zero_share_of_nonmissing,n_cols_with_inf
+screen,allday,42,0.4525,0.2252,0.0,0
+screen,14dhist,42,0.25,0.217,0.0,0
+sleep,allday,34,0.4673,0.467,0.0072,0
+sleep,14dhist,34,0.4073,0.3993,0.0006,0
+steps,allday,22,0.4301,0.4301,0.0,0
+steps,14dhist,22,0.4031,0.4031,0.0,0

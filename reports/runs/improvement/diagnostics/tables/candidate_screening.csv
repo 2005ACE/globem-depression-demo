@@ -1,0 +1,11 @@
+candidate,most_similar_INS-W_2,most_similar_INS-W_3,spearman_INS-W_2,spearman_INS-W_3,kept
+sleep_asleep_min_recent_minus_prior,sleep_asleep_min_trend,sleep_asleep_min_trend,0.785,0.77,True
+steps_recent_minus_prior,steps_trend,steps_trend,0.78,0.821,True
+screen_min_recent_minus_prior,screen_min_trend,screen_min_trend,0.87,0.892,False
+sleep_asleep_min_mean_abs_change,sleep_asleep_min_daily_std,sleep_asleep_min_daily_std,0.883,0.927,False
+steps_mean_abs_change,steps_daily_std,steps_daily_std,0.875,0.943,False
+fitbit_longest_gap_days,coverage_steps,coverage_steps,-0.968,-0.97,False
+phone_longest_gap_days,coverage_screen,coverage_screen,-1.0,-0.972,False
+unlocks_daily_std,unlocks_daily_mean,unlocks_daily_mean,0.677,0.735,True
+fitbit_coverage_recent_minus_prior,coverage_steps,coverage_steps,-0.502,-0.334,True
+phone_coverage_recent_minus_prior,coverage_screen,screen_min_trend,-0.593,0.283,True

@@ -1,0 +1,4 @@
+feature,n,match_rate,match_rate_all_14_days_observed,match_rate_some_days_missing,ratio_median,ratio_p05,ratio_p95,share_provided_greater,share_provided_smaller
+countepisodeunlock,16557,0.127,0.08330122524466363,0.28547486033519553,0.9977,0.9908,1.0,0.0,0.873
+maxdurationunlock,16557,0.8259,0.8313169453648763,0.806145251396648,1.0,1.0,1.207,0.1244,0.0497
+sumdurationunlock,16557,0.8746,0.87362256299607,0.8782122905027933,1.0,0.9499,1.0,0.0,0.1254

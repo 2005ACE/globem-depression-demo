@@ -1,0 +1,8 @@
+partition,participants,examples,positives_dep_subscale,prevalence_dep_subscale,prevalence_phq4_total
+train (all folds),168,1345,238,0.177,0.5041
+test,43,343,60,0.1749,0.5539
+cv fold 0,33,273,35,0.1282,0.4799
+cv fold 1,35,274,51,0.1861,0.5438
+cv fold 2,34,260,57,0.2192,0.5538
+cv fold 3,34,275,45,0.1636,0.4618
+cv fold 4,32,263,50,0.1901,0.4829

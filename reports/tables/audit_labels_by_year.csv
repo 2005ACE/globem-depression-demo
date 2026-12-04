@@ -1,0 +1,5 @@
+year,rows,participants,rows_with_phq4_total,rows_with_BDI2_only (end-term),dep_equals_phq4_gt2_share,subscale_nonmissing,subscale_prevalence,dep_prevalence_weekly_rows,dup_pid_date_pairs,dup_pairs_with_conflicting_subscale,weekly_labels_per_participant_median
+INS-W_1,2360,154,0,139,,2221,0.1715,,5,5,15.0
+INS-W_2,2256,218,2051,203,1.0,2045,0.1726,0.5115,12,0,10.0
+INS-W_3,1460,137,1322,135,1.0,1320,0.1811,0.469,0,0,10.0
+INS-W_4,2174,195,1975,187,1.0,1977,0.1801,0.4446,8,0,11.0
