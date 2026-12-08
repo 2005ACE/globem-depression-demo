@@ -17,6 +17,7 @@ screening tool, and the scores are not clinical probabilities.
 
 * Every reported number and its source file: [`docs/final_results_reference.md`](docs/final_results_reference.md)
 * Code walkthrough: [`docs/code_walkthrough.md`](docs/code_walkthrough.md)
+* Final essay figures: [`reports/essay_figures/`](reports/essay_figures/)
 * Optional educational demo (synthetic inputs only): <https://globem-depression-demo.streamlit.app>
 
 ## Contents
@@ -233,8 +234,10 @@ The figures in `reports/figures_final/` are rebuilt from saved tables with
   ones (sleep SD and trend, steps trend, 5 daily screen features, 3 coverage fractions). Spread
   and trend need ≥ 4 observed days. Only the two screen session-length summaries whose timing at
   the window edge could not be verified are excluded. Definitions: `docs/feature_definitions.md`.
-* **Coverage rule.** Keep a survey only if ≥ 7 of the 14 days have Fitbit data (sleep or steps)
-  **and** ≥ 7 have phone data.
+* **Coverage rule.** Keep a survey only if its preceding 14-day window
+  contains at least 7 recorded sleep days OR at least 7 recorded step
+  days, AND at least 7 recorded screen days. Sleep and step days are
+  not combined to reach the seven-day requirement.
 * **Preprocessing (inside scikit-learn pipelines, fitted on training folds only).** ±inf →
   missing; drop columns > 50% missing or constant; median imputation with missing-value
   indicators; standard scaling for logistic regression (not for tree models).
